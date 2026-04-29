@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIASPORA WIRE — Global Black News Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Space+Mono:wght@400;700&family=Libre+Franklin:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #D4A017;
+    --gold-light: #F2C94C;
+    --red: #C0392B;
+    --green: #1A6B3A;
+    --black: #0A0A0A;
+    --charcoal: #1C1C1C;
+    --off-white: #F5F0E8;
+    --muted: #9A8F7E;
+    --card-bg: #141414;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--off-white);
+    font-family: 'Libre Franklin', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── TICKER ── */
+  .ticker-wrap {
+    background: var(--gold);
+    color: var(--black);
+    overflow: hidden;
+    height: 36px;
+    display: flex;
+    align-items: center;
+  }
+  .ticker-label {
+    background: var(--red);
+    color: #fff;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 0 16px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .ticker-track {
+    display: flex;
+    animation: ticker 40s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker-track span {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 0 48px;
+    letter-spacing: 0.5px;
+  }
+  .ticker-track span::before {
+    content: '◆';
+    margin-right: 48px;
+    font-size: 8px;
+  }
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--black);
+    border-bottom: 1px solid #222;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    color: var(--off-white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold);
+    color: var(--black) !important;
+    padding: 8px 20px;
+    font-weight: 700 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; color: var(--black) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 90vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    padding: 80px 60px 80px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .hero-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 6vw, 88px);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -2px;
+    margin-bottom: 28px;
+  }
+  .hero-headline em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-sub {
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: #B0A898;
+    max-width: 480px;
+    margin-bottom: 48px;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 16px 32px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-secondary {
+    border: 1px solid #444;
+    color: var(--off-white);
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 16px 32px;
+    background: transparent;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 60px;
+    padding-top: 40px;
+    border-top: 1px solid #222;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* ── HERO RIGHT (live dashboard preview) ── */
+  .hero-right {
+    background: #111;
+    border-left: 1px solid #1E1E1E;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .dashboard-preview-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid #1E1E1E;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #0D0D0D;
+  }
+  .dashboard-preview-header span {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2ECC71;
+    animation: pulse-dot 2s infinite;
+    display: inline-block;
+    margin-right: 8px;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  .preview-regions {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid #1E1E1E;
+    overflow-x: auto;
+  }
+  .region-tab {
+    padding: 12px 20px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+    color: var(--muted);
+    background: none;
+    border-right: 1px solid #1E1E1E;
+  }
+  .region-tab.active { color: var(--gold); border-bottom-color: var(--gold); background: #0A0A0A; }
+  .region-tab:hover:not(.active) { color: var(--off-white); }
+
+  .preview-cards {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0;
+  }
+  .preview-cards::-webkit-scrollbar { width: 4px; }
+  .preview-cards::-webkit-scrollbar-track { background: #111; }
+  .preview-cards::-webkit-scrollbar-thumb { background: #333; }
+
+  .news-card {
+    padding: 20px 24px;
+    border-bottom: 1px solid #1A1A1A;
+    display: flex;
+    gap: 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+    position: relative;
+  }
+  .news-card:hover { background: #161616; }
+  .news-card-accent {
+    width: 3px;
+    flex-shrink: 0;
+    border-radius: 2px;
+    margin: 2px 0;
+  }
+  .news-card-content { flex: 1; }
+  .news-card-meta {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .source-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+  }
+  .news-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+  .news-card-excerpt {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .news-card-time {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: #555;
+    margin-top: 8px;
+  }
+  .region-cards { display: none; }
+  .region-cards.active { display: block; }
+
+  /* ── DIVIDER ── */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0 40px;
+    margin: 72px 0 48px;
+  }
+  .section-divider h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 900;
+    white-space: nowrap;
+    letter-spacing: -1px;
+  }
+  .section-divider h2 span { color: var(--gold); }
+  .divider-line { flex: 1; height: 1px; background: #222; }
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how-section { padding: 0 40px 80px; }
+  .how-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: #1A1A1A;
+    border: 1px solid #1A1A1A;
+  }
+  .how-card {
+    background: var(--black);
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .how-card:hover { background: #0F0F0F; }
+  .how-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 900;
+    color: #1A1A1A;
+    line-height: 1;
+    margin-bottom: 16px;
+    transition: color 0.3s;
+  }
+  .how-card:hover .how-num { color: #222; }
+  .how-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .how-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .how-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .how-accent {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 0;
+    transition: width 0.4s ease;
+  }
+  .how-card:hover .how-accent { width: 100%; }
+
+  /* ── REGIONS FEATURE ── */
+  .regions-section { padding: 0 40px 80px; }
+  .regions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    background: #1A1A1A;
+  }
+  .region-card {
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .region-card:hover { z-index: 1; }
+  .region-bg {
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    font-size: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 20px;
+    line-height: 1;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .region-card:hover .region-bg { opacity: 0.08; }
+  .region-flag {
+    font-size: 40px;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .region-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 900;
+    margin-bottom: 8px;
+    letter-spacing: -1px;
+  }
+  .region-count {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+  .region-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 360px;
+  }
+  .region-sources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+  .source-pill {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border: 1px solid #2A2A2A;
+    color: #666;
+    border-radius: 2px;
+  }
+
+  /* Africa */
+  .region-africa { background: #0A0A0A; }
+  .region-africa .region-name { color: var(--gold); }
+  .region-africa .region-count { color: var(--gold); opacity: 0.6; }
+  /* Caribbean */
+  .region-caribbean { background: #080E0A; }
+  .region-caribbean .region-name { color: #27AE60; }
+  .region-caribbean .region-count { color: #27AE60; opacity: 0.6; }
+  /* Americas */
+  .region-americas { background: #0E080A; }
+  .region-americas .region-name { color: var(--red); }
+  .region-americas .region-count { color: var(--red); opacity: 0.6; }
+  /* Europe */
+  .region-europe { background: #080A0E; }
+  .region-europe .region-name { color: #5B8DEF; }
+  .region-europe .region-count { color: #5B8DEF; opacity: 0.6; }
+
+  /* ── FEATURES ── */
+  .features-section { padding: 0 40px 80px; }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .feature-card {
+    background: var(--card-bg);
+    border: 1px solid #1E1E1E;
+    padding: 36px 32px;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .feature-card:hover { border-color: #333; transform: translateY(-4px); }
+  .feature-icon {
+    font-size: 32px;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .feature-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .feature-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .feature-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 20px;
+    display: block;
+  }
+
+  /* ── NEWSLETTER ── */
+  .newsletter-section {
+    margin: 0 40px 80px;
+    background: linear-gradient(135deg, #0F0A00 0%, #0A0A0A 50%, #000A06 100%);
+    border: 1px solid #2A2200;
+    padding: 72px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .newsletter-section::before {
+    content: '◆';
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 300px;
+    color: var(--gold);
+    opacity: 0.02;
+    line-height: 1;
+  }
+  .newsletter-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .newsletter-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3vw, 44px);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+  .newsletter-headline em { color: var(--gold); font-style: italic; }
+  .newsletter-sub {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .newsletter-form { position: relative; z-index: 1; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label {
+    display: block;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .form-group input, .form-group select {
+    width: 100%;
+    background: #0A0A0A;
+    border: 1px solid #2A2A2A;
+    color: var(--off-white);
+    padding: 14px 18px;
+    font-family: 'Libre Franklin', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: var(--gold); }
+  .form-group input::placeholder { color: #444; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-success {
+    display: none;
+    background: #0A1F0F;
+    border: 1px solid var(--green);
+    padding: 20px;
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #2ECC71;
+  }
+
+  /* ── MARQUEE STRIP ── */
+  .marquee-strip {
+    border-top: 1px solid #1A1A1A;
+    border-bottom: 1px solid #1A1A1A;
+    padding: 20px 0;
+    overflow: hidden;
+    background: #080808;
+    margin-bottom: 80px;
+  }
+  .marquee-inner {
+    display: flex;
+    animation: marquee 30s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-inner span {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    font-style: italic;
+    color: #1E1E1E;
+    padding: 0 40px;
+  }
+  .marquee-inner span.highlight { color: var(--gold); }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #080808;
+    border-top: 1px solid #1A1A1A;
+    padding: 60px 40px 40px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 48px;
+  }
+  .footer-brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 900;
+    margin-bottom: 16px;
+  }
+  .footer-brand-name span { color: var(--gold); }
+  .footer-tagline {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+  .footer-socials {
+    display: flex;
+    gap: 12px;
+  }
+  .social-btn {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #2A2A2A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    text-decoration: none;
+    color: var(--muted);
+  }
+  .social-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .footer-col-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 12px; }
+  .footer-links a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--off-white); }
+  .footer-bottom {
+    padding-top: 32px;
+    border-top: 1px solid #1A1A1A;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-bottom p {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #444;
+  }
+  .pan-flag {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .pan-flag div {
+    width: 18px;
+    height: 10px;
+    border-radius: 1px;
+  }
+
+  /* ── LOADING SHIMMER ── */
+  .shimmer {
+    background: linear-gradient(90deg, #111 25%, #1A1A1A 50%, #111 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 2px;
+    height: 12px;
+    margin-bottom: 8px;
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { height: 400px; }
+    .hero-left { padding: 40px 20px; }
+    .section-divider { padding: 0 20px; }
+    .how-section, .regions-section, .features-section { padding: 0 20px 60px; }
+    .how-grid { grid-template-columns: 1fr 1fr; }
+    .regions-grid { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: 1fr; }
+    .newsletter-section { margin: 0 20px 60px; padding: 40px 24px; grid-template-columns: 1fr; gap: 32px; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .how-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-label">● LIVE</div>
+  <div class="ticker-track" id="tickerTrack">
+    <span>Ghana approves $3B infrastructure investment across northern regions</span>
+    <span>Jamaica PM addresses rising cost of living in parliamentary session</span>
+    <span>New Orleans commemorates Tulsa centennial with reparations forum</span>
+    <span>Afrobeats market hits $1.2B valuation — Lagos leads global growth</span>
+    <span>UK Black History Month expands to year-round curriculum mandate</span>
+    <span>Ethiopia-Eritrea peace talks resume in Djibouti</span>
+    <span>Caribbean Community launches regional AI development initiative</span>
+    <span>Howard University opens Pan-African Studies doctoral program</span>
+    <!-- duplicate for seamless loop -->
+    <span>Ghana approves $3B infrastructure investment across northern regions</span>
+    <span>Jamaica PM addresses rising cost of living in parliamentary session</span>
+    <span>New Orleans commemorates Tulsa centennial with reparations forum</span>
+    <span>Afrobeats market hits $1.2B valuation — Lagos leads global growth</span>
+    <span>UK Black History Month expands to year-round curriculum mandate</span>
+    <span>Ethiopia-Eritrea peace talks resume in Djibouti</span>
+    <span>Caribbean Community launches regional AI development initiative</span>
+    <span>Howard University opens Pan-African Studies doctoral program</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">DIASPORA<span>WIRE</span></a>
+  <ul class="nav-links">
+    <li><a href="#regions">Regions</a></li>
+    <li><a href="#dashboard">Dashboard</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#newsletter" class="nav-cta">Subscribe Free</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="dashboard">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Real-Time News Intelligence</div>
+    <h1 class="hero-headline">
+      One Hub.<br>
+      Every<br>
+      <em>Black Voice.</em>
+    </h1>
+    <p class="hero-sub">
+      The global aggregator for Black and diaspora media — Africa, Caribbean, Americas, Europe — tracked, curated, and delivered in real time. Go deeper on every story.
+    </p>
+    <div class="hero-actions">
+      <a href="#dashboard" class="btn-primary">▶ View Live Dashboard</a>
+      <a href="#newsletter" class="btn-secondary">✉ Join for Free</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">180+</div>
+        <div class="stat-label">Media Outlets</div>
+      </div>
+      <div>
+        <div class="stat-num">4</div>
+        <div class="stat-label">Global Regions</div>
+      </div>
+      <div>
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Live Updates</div>
+      </div>
+      <div>
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Countries Covered</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="dashboard-preview-header">
+      <span><span class="live-dot"></span>Live Feed</span>
+      <span id="clock">--:-- --</span>
+    </div>
+    <div class="preview-regions">
+      <button class="region-tab active" onclick="switchRegion('africa', this)">🌍 Africa</button>
+      <button class="region-tab" onclick="switchRegion('caribbean', this)">🌊 Caribbean</button>
+      <button class="region-tab" onclick="switchRegion('americas', this)">🗽 Americas</button>
+      <button class="region-tab" onclick="switchRegion('europe', this)">🏛️ Europe</button>
+    </div>
+    <div class="preview-cards" id="feedContainer">
+
+      <!-- AFRICA -->
+      <div class="region-cards active" id="feed-africa">
+        <div class="news-card">
+          <div class="news-card-accent" style="background: var(--gold);"></div>
+          <div class="news-card-content">
+            <div class="news-card-meta">
+              <span class="source-tag" style="background:#1A1200; color:var(--gold);">AllAfrica</span>
+            </div>
+            <div class="news-card-title">Ghana's Gold Coast corridor project secures continental funding milestone</div>
+            <div class="news-card-excerpt">The African Development Bank confirms disbursement of first tranche targeting road and port infrastructure across five coastal nations.</div>
+            <div class="news-card-time">2 min ago · ECONOMICS</div>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-card-accent" style="background: #E74C3C;"></div>
+          <div class="news-card-content">
+            <div class="news-card-meta">
+              <span class="source-tag" style="background:#1A0A0A; color:#E74C3C;">Premium Times</span>
+            </div>
+            <div class="news-card-title">Nigeria's ruling coalition faces new pressure ahead of Abuja legislative session</div>
+            <div class="news-card-excerpt">Opposition leaders have tabled a motion challenging the proposed budget amendment in what analysts call the most significant parliamentary clash of the year.</div>
+            <div class="news-card-time">18 min ago · POLITICS</div>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-card-accent" style="background: #27AE60;"></div>
+          <div class="news-card-content">
+            <div class="news-card-meta">
+              <span class="source-tag" style="background:#0A1A0F; color:#27AE60;">The East African</span>
+            </div>
+            <div class="news-card-title">East Africa's green hydrogen ambitions draw $800M investor pledge at Nairobi summit</div>
+            <div class="news-card-excerpt">Kenya, Tanzania, and Ethiopia jointly present a unified clean energy corridor that could reshape the continent's power export landscape by 2030.</div>
+            <div class="news-card-time">34 min ago · ENERGY</div>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-card-accent" style="background: #9B59B6;"></div>
+          <div class="news-card-content">
+            <div class="news-card-meta">
+              <span class="source-tag" style="background:#0F0A1A; color:#9B59B6;">Mail & Guardian</span>
+            </div>
+            <div class="news-card-title">South Africa's Constitutional Court rules on land reform legislation in landmark decision</div>
+            <div class="news-card-excerpt">A bench of eleven justices delivers a split verdict that redraws the boundaries of expropriation law, with immediate effects on pending rural claims.</div>
+            <div class="news-card-time">1 hr ago · LAW</div>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-card-accent" style="background: var(--gold);"></div>
+          <div class="news-card-content">
+            <div class="news-card-meta">
+              <span class="source-tag" style="background:#1A1200; color:var(--gold);">Jeune Afrique</span>
+            </div>
+            <div class="news-card-title">Afrobeats diplomacy: how West African artists are reshaping cultural foreign policy</div>
+            <div class="news-card-excerpt">From Lagos to Dakar, musicians are being enlisted as cultural ambassadors in a soft-power strategy that governments once left to embassies.</div>
+            <div class="news-card-time">2 hr ago · CULTURE</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARIBBEAN -->
+      <div class="region-cards" id="feed-caribbean">
+        <div class="news-card">
+          <div class="news-card-accent" style="background: #27AE60;"></div>
+          <div class="news-card-content">
+            <div class="news-card-meta">
+              <span class="source-tag" style="background:#0A1A0F; color:#27AE60;">Jamaica Gleaner</span>
+            </div>
+            <div class="news-card-title">CARICOM heads of state agree on unified reparations petition to Commonwealth</div>
+            <div class="news-card-excerpt">A historic joint declaration signed in Bridgetown signals a coordinated Caribbean approach to formal reparations talks, the first of its kind in fifty years.</div>
+            <div class="news-card-time">5 min ago · REPARATIONS</div>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-card-accent" style="background: #F39C12;"></div>
+          <div class="news-card-content">
+            <div class="news-card-meta">
+              <span class="source-tag" style="background:#1A1100; color:#F39C12;">Trinidad Express</span>
+            </div>
+            <div class="news-card-title">T&T energy sector diversification plan targets post-petroleum transition by 2032</div>
+            <div class="news-card-excerpt">The government unveils a phased strategy coupling offshore gas revenues with Caribbean solar and tidal power investment to cushion a long-term fossil-fuel exit.</div>
+            <div class="news-card-time">22 min ago · ECONOMY</div>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-card-accent" style="background: #3498DB;"></div>
+          <div class="news-card-content">
+            <div class="news-card-meta">
+              <span class="source-tag" style="background:#0A0E1A; color:#3498DB;">Haiti Liberté</span>
+            </div>
+            <div class="news-card-title">International aid coalition ramps up support for Port-au-Prince reconstruction corridor</div>
+            <div class="news-card-excerpt">A consortium of regional and multilateral donors announces a coordinated disbursement plan designed to bypass previous bottlenecks in aid delivery.</div>
+            <div class="news-card-time">45 min ago · HUMANITARIAN</div>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-card-accent" style="background: #E74C3C;"></div>
+          <div class="news-card-content">
+            <div class="news-card-meta">
+              <span class="source-tag" style="background:#1A0A0A; color:#E74C3C;">Barbados Today</span>
+            </div>
+            <div class="news-card-title">Barbados hosts inaugural Black Atlantic cultural summit drawing 40 nations</div>
+            <div class="news-card-excerpt">Artists, scholars, and policymakers convene in Bridgetown to forge a new framework for diaspora cultural exchange spanning five continents.</div>
+            <div class="news-card-time">1 hr ago · CULTURE</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AMERICAS -->
+      <div class="region-cards" id="feed-americas">
+        <div class="news-card">
+          <div class="news-card-accent" style="background: #E74C3C;"></div>
+          <div class="news-card-content">
+            <div class="news-card-meta">
+              <span class="source-tag" style="background:#1A0A0A; color:#E74C3C;">The Root</span>
+            </div>
+            <div class="news-card-title">Congressional Black Caucus advances sweeping police accountability legislation through committee</div>
+            <div class="news-card-excerpt">The bill, co-authored by fourteen CBC members, clears its first major procedural hurdle and heads to the House floor with broad civil rights coalition backing.</div>
+            <div class="news-card-time">8 min ago · POLITICS</div>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-card-accent" style="background: var(--gold);"></div>
+          <div class="news-card-content">
+            <div class="news-card-meta">
+              <span class="source-tag" style="background:#1A1200; color:var(--gold);">Black Enterprise</span>
+            </div>
+            <div class="news-card-title">Black-owned venture funds surpass $4B in assets under management for first time</div>
+            <div class="news-card-excerpt">New data from NMSDC shows the milestone was driven by accelerating LP commitments from pension funds and a wave of successful exits in tech and health sectors.</div>
+            <div class="news-card-time">29 min ago · BUSINESS</div>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-card-accent" style="background: #27AE60;"></div>
+          <div class="news-card-content">
+            <div class="news-card-meta">
+              <span class="source-tag" style="background:#0A1A0F; color:#27AE60;">Afro-Latino Press</span>
+            </div>
+            <div class="news-card-title">Brazil's Quilombola communities win landmark Federal Supreme Court land title ruling</div>
+            <div class="news-card-excerpt">An 8-3 decision affirms territorial rights for over 3,000 quilombola communities, representing the largest single Afro-Brazilian legal victory in decades.</div>
+            <div class="news-card-time">52 min ago · JUSTICE</div>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-card-accent" style="background: #9B59B6;"></div>
+          <div class="news-card-content">
+            <div class="news-card-meta">
+              <span class="source-tag" style="background:#0F0A1A; color:#9B59B6;">Atlanta Black Star</span>
+            </div>
+            <div class="news-card-title">HBCU AI research consortium secures $200M federal grant for technology equity programs</div>
+            <div class="news-card-excerpt">Howard, Spelman, Morehouse, and twelve partner institutions will build a shared computing infrastructure to close the AI research gap in Black academic institutions.</div>
+            <div class="news-card-time">1 hr ago · EDUCATION</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EUROPE -->
+      <div class="region-cards" id="feed-europe">
+        <div class="news-card">
+          <div class="news-card-accent" style="background: #5B8DEF;"></div>
+          <div class="news-card-content">
+            <div class="news-card-meta">
+              <span class="source-tag" style="background:#0A0D1A; color:#5B8DEF;">The Voice UK</span>
+            </div>
+            <div class="news-card-title">UK government announces first-ever Black British heritage fund worth £150M over five years</div>
+            <div class="news-card-excerpt">The fund will support community archives, arts commissioning, and Windrush generation memorialisation projects across England, Scotland, and Wales.</div>
+            <div class="news-card-time">11 min ago · HERITAGE</div>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-card-accent" style="background: #E74C3C;"></div>
+          <div class="news-card-content">
+            <div class="news-card-meta">
+              <span class="source-tag" style="background:#1A0A0A; color:#E74C3C;">Afrik.com</span>
+            </div>
+            <div class="news-card-title">France faces renewed calls for reparations as Haitian descendants march through Paris</div>
+            <div class="news-card-excerpt">An estimated 40,000 demonstrators mark the anniversary of the 1825 indemnity demand in a coordinated action backed by legal scholars and diaspora organisations.</div>
+            <div class="news-card-time">33 min ago · JUSTICE</div>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-card-accent" style="background: var(--gold);"></div>
+          <div class="news-card-content">
+            <div class="news-card-meta">
+              <span class="source-tag" style="background:#1A1200; color:var(--gold);">New African</span>
+            </div>
+            <div class="news-card-title">European Parliament's anti-discrimination committee adopts stronger racial profiling metrics</div>
+            <div class="news-card-excerpt">The move obliges member states to publish disaggregated law enforcement data, a demand that Black European advocacy coalitions have pushed for over a decade.</div>
+            <div class="news-card-time">55 min ago · RIGHTS</div>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-card-accent" style="background: #27AE60;"></div>
+          <div class="news-card-content">
+            <div class="news-card-meta">
+              <span class="source-tag" style="background:#0A1A0F; color:#27AE60;">De Correspondent</span>
+            </div>
+            <div class="news-card-title">Netherlands to formally apologise for colonial-era slavery in Suriname and Antilles</div>
+            <div class="news-card-excerpt">The Dutch Parliament passes a resolution enabling state ceremonies across the former colonial territories, accompanied by a €200M community reparations programme.</div>
+            <div class="news-card-time">1 hr ago · REPARATIONS</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end preview-cards -->
+  </div><!-- end hero-right -->
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span class="highlight">Africa</span><span>·</span>
+    <span>Caribbean</span><span>·</span>
+    <span class="highlight">Americas</span><span>·</span>
+    <span>Europe</span><span>·</span>
+    <span class="highlight">Diaspora</span><span>·</span>
+    <span>Pan-African Media</span><span>·</span>
+    <span class="highlight">Real-Time Intelligence</span><span>·</span>
+    <span>Black-Owned Press</span><span>·</span>
+    <span class="highlight">Africa</span><span>·</span>
+    <span>Caribbean</span><span>·</span>
+    <span class="highlight">Americas</span><span>·</span>
+    <span>Europe</span><span>·</span>
+    <span class="highlight">Diaspora</span><span>·</span>
+    <span>Pan-African Media</span><span>·</span>
+    <span class="highlight">Real-Time Intelligence</span><span>·</span>
+    <span>Black-Owned Press</span><span>·</span>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="section-divider">
+  <h2>How <span>It Works</span></h2>
+  <div class="divider-line"></div>
+  <div class="section-label">The System</div>
+</div>
+<section class="how-section">
+  <div class="how-grid">
+    <div class="how-card">
+      <div class="how-num">01</div>
+      <span class="how-icon">📡</span>
+      <div class="how-title">We Track the Sources</div>
+      <div class="how-desc">180+ Black-owned and diaspora media outlets continuously monitored across all four global regions — from AllAfrica to The Voice UK, Black Enterprise to Jamaica Gleaner.</div>
+      <div class="how-accent" style="background: var(--gold);"></div>
+    </div>
+    <div class="how-card">
+      <div class="how-num">02</div>
+      <span class="how-icon">⚡</span>
+      <div class="how-title">AI Surfaces What Matters</div>
+      <div class="how-desc">Stories are categorized, clustered by theme, and ranked by impact — so you see what's significant, not just what's recent. Duplicate stories are merged automatically.</div>
+      <div class="how-accent" style="background: var(--red);"></div>
+    </div>
+    <div class="how-card">
+      <div class="how-num">03</div>
+      <span class="how-icon">🌍</span>
+      <div class="how-title">Organized by Region</div>
+      <div class="how-desc">Every story is tagged by region, country, and topic. Switch between Africa, Caribbean, Americas, and Europe instantly. Filter by politics, culture, economics, justice.</div>
+      <div class="how-accent" style="background: var(--green);"></div>
+    </div>
+    <div class="how-card">
+      <div class="how-num">04</div>
+      <span class="how-icon">🎬</span>
+      <div class="how-title">You Become the Hub</div>
+      <div class="how-desc">Your audience comes here to go deeper on stories you cover. Embed it on your channel site, link it in descriptions, reference it live — the dashboard becomes your brand's extension.</div>
+      <div class="how-accent" style="background: #5B8DEF;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- REGIONS -->
+<div class="section-divider" id="regions">
+  <h2>Four <span>Regions.</span> One Pulse.</h2>
+  <div class="divider-line"></div>
+  <div class="section-label">Coverage Map</div>
+</div>
+<section class="regions-section">
+  <div class="regions-grid">
+    <div class="region-card region-africa">
+      <div class="region-bg">🌍</div>
+      <span class="region-flag">🌍</span>
+      <div class="region-name">Africa</div>
+      <div class="region-count">54 COUNTRIES · 80+ SOURCES</div>
+      <div class="region-desc">From Dakar to Dar es Salaam, Cairo to Cape Town. Politics, economics, culture, and social movements across the continent — aggregated from African-run newsrooms.</div>
+      <div class="region-sources">
+        <span class="source-pill">AllAfrica</span>
+        <span class="source-pill">Premium Times</span>
+        <span class="source-pill">Mail & Guardian</span>
+        <span class="source-pill">The East African</span>
+        <span class="source-pill">Jeune Afrique</span>
+        <span class="source-pill">+75 more</span>
+      </div>
+    </div>
+    <div class="region-card region-caribbean">
+      <div class="region-bg">🌊</div>
+      <span class="region-flag">🌊</span>
+      <div class="region-name">Caribbean</div>
+      <div class="region-count">26 TERRITORIES · 30+ SOURCES</div>
+      <div class="region-desc">Jamaica, Trinidad, Barbados, Haiti, Cuba and across the archipelago. Reparations, sovereignty, culture, and development news from the heart of the Black Atlantic.</div>
+      <div class="region-sources">
+        <span class="source-pill">Jamaica Gleaner</span>
+        <span class="source-pill">Trinidad Express</span>
+        <span class="source-pill">Haiti Liberté</span>
+        <span class="source-pill">Barbados Today</span>
+        <span class="source-pill">+26 more</span>
+      </div>
+    </div>
+    <div class="region-card region-americas">
+      <div class="region-bg">🗽</div>
+      <span class="region-flag">🗽</span>
+      <div class="region-name">Americas</div>
+      <div class="region-count">35 NATIONS · 40+ SOURCES</div>
+      <div class="region-desc">United States, Brazil, Colombia, Canada and beyond. Civil rights, business, culture, and justice movements from the largest Black diaspora communities in the Western Hemisphere.</div>
+      <div class="region-sources">
+        <span class="source-pill">The Root</span>
+        <span class="source-pill">Black Enterprise</span>
+        <span class="source-pill">Atlanta Black Star</span>
+        <span class="source-pill">Afro-Latino Press</span>
+        <span class="source-pill">+36 more</span>
+      </div>
+    </div>
+    <div class="region-card region-europe">
+      <div class="region-bg">🏛️</div>
+      <span class="region-flag">🏛️</span>
+      <div class="region-name">Europe</div>
+      <div class="region-count">20+ COUNTRIES · 25+ SOURCES</div>
+      <div class="region-desc">UK, France, Netherlands, Germany, Portugal and across the continent. Black British, Afro-French, Afro-Dutch communities covered through independent and diaspora-focused outlets.</div>
+      <div class="region-sources">
+        <span class="source-pill">The Voice UK</span>
+        <span class="source-pill">Afrik.com</span>
+        <span class="source-pill">New African</span>
+        <span class="source-pill">De Correspondent</span>
+        <span class="source-pill">+21 more</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<div class="section-divider" id="features">
+  <h2>Built for <span>Creators</span></h2>
+  <div class="divider-line"></div>
+  <div class="section-label">Platform Features</div>
+</div>
+<section class="features-section">
+  <div class="features-grid">
+    <div class="feature-card">
+      <span class="feature-icon">⚡</span>
+      <div class="feature-title">Real-Time Updates</div>
+      <div class="feature-desc">Stories refresh continuously. No refreshing required. The feed auto-updates so your audience always sees the latest without leaving the page.</div>
+      <span class="feature-tag">→ Live Feed</span>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🔍</span>
+      <div class="feature-title">Topic Filtering</div>
+      <div class="feature-desc">Filter across Politics, Economics, Culture, Justice, Technology, Sports, and more. Drill into exactly the beat your content covers in seconds.</div>
+      <span class="feature-tag">→ Smart Filter</span>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">📊</span>
+      <div class="feature-title">Story Tracker</div>
+      <div class="feature-desc">Follow developing stories across multiple outlets and regions. See how a story evolves from Lagos to London, Kingston to New York.</div>
+      <span class="feature-tag">→ Multi-Source View</span>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">📬</span>
+      <div class="feature-title">Daily Briefing</div>
+      <div class="feature-desc">Get a curated morning digest of the top 10 stories across all four regions, delivered to your inbox before 8am local time.</div>
+      <span class="feature-tag">→ Email Digest</span>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🔗</span>
+      <div class="feature-title">Creator Toolkit</div>
+      <div class="feature-desc">Embed the live feed widget on your own site. Share curated story packs directly to your audience. Link-in-bio integration coming soon.</div>
+      <span class="feature-tag">→ Embed & Share</span>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🌐</span>
+      <div class="feature-title">Multilingual Coverage</div>
+      <div class="feature-desc">Sources in English, French, Portuguese, Yoruba, Amharic, Swahili and more. Breaking language barriers across the diaspora news landscape.</div>
+      <span class="feature-tag">→ Global Access</span>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section" id="newsletter">
+  <div class="newsletter-copy">
+    <div class="newsletter-eyebrow">Join the Movement</div>
+    <h2 class="newsletter-headline">
+      Stay Plugged Into <em>Every Corner</em> of the Diaspora
+    </h2>
+    <p class="newsletter-sub">
+      Get the daily Black world briefing — curated from 180+ outlets, delivered every morning. Free forever. No spam. Unsubscribe any time.
+    </p>
+  </div>
+
+  <div class="newsletter-form">
+    <form id="signupForm" action="https://formspree.io/f/mlgzrwyj" method="POST">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">First Name</label>
+          <input type="text" id="fname" name="first_name" placeholder="Your first name" required>
+        </div>
+        <div class="form-group">
+          <label for="lname">Last Name</label>
+          <input type="text" id="lname" name="last_name" placeholder="Your last name">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+      </div>
+      <div class="form-group">
+        <label for="region">Region of Interest</label>
+        <select id="region" name="region_interest">
+          <option value="">All Regions</option>
+          <option value="africa">Africa</option>
+          <option value="caribbean">Caribbean</option>
+          <option value="americas">Americas</option>
+          <option value="europe">Europe</option>
+        </select>
+      </div>
+      <input type="hidden" name="_subject" value="New Diaspora Wire Subscriber">
+      <button type="submit" class="btn-primary" style="width:100%; justify-content:center; margin-top:8px;">
+        ✉ Subscribe — It's Free
+      </button>
+    </form>
+    <div class="form-success" id="formSuccess">
+      ✓ YOU'RE IN. WELCOME TO THE NETWORK.
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="about">
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">DIASPORA<span>WIRE</span></div>
+      <p class="footer-tagline">
+        The global intelligence hub for Black and diaspora media. Tracking 180+ outlets across Africa, the Caribbean, the Americas, and Europe — in real time, around the clock.
+      </p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn">𝕏</a>
+        <a href="#" class="social-btn">in</a>
+        <a href="#" class="social-btn">▶</a>
+        <a href="#" class="social-btn">◎</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Regions</div>
+      <ul class="footer-links">
+        <li><a href="#">🌍 Africa</a></li>
+        <li><a href="#">🌊 Caribbean</a></li>
+        <li><a href="#">🗽 Americas</a></li>
+        <li><a href="#">🏛️ Europe</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Topics</div>
+      <ul class="footer-links">
+        <li><a href="#">Politics</a></li>
+        <li><a href="#">Economics</a></li>
+        <li><a href="#">Culture</a></li>
+        <li><a href="#">Justice</a></li>
+        <li><a href="#">Technology</a></li>
+        <li><a href="#">Sports</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Platform</div>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Media Sources</a></li>
+        <li><a href="#newsletter">Newsletter</a></li>
+        <li><a href="#">Creator Tools</a></li>
+        <li><a href="#">Press & Media</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 DIASPORA WIRE · Tracking the Black World · All rights reserved</p>
+    <div class="pan-flag">
+      <div style="background:#C0392B;"></div>
+      <div style="background:#D4A017;"></div>
+      <div style="background:#1A6B3A;"></div>
+    </div>
+    <p>Built for the Culture · Pan-African Press Network</p>
+  </div>
+</footer>
+
+<script>
+  // Clock
+  function updateClock() {
+    const now = new Date();
+    let h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
+    const ampm = h >= 12 ? 'PM' : 'AM';
+    h = h % 12 || 12;
+    document.getElementById('clock').textContent =
+      `${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')} ${ampm} UTC`;
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+
+  // Region tabs
+  function switchRegion(region, btn) {
+    document.querySelectorAll('.region-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.region-cards').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('feed-' + region).classList.add('active');
+  }
+
+  // Formspree AJAX submit
+  const form = document.getElementById('signupForm');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button[type=submit]');
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        form.style.display = 'none';
+        document.getElementById('formSuccess').style.display = 'block';
+      } else {
+        btn.textContent = '⚠ Error — Try Again';
+        btn.disabled = false;
+      }
+    } catch {
+      btn.textContent = '⚠ Network Error';
+      btn.disabled = false;
+    }
+  });
+
+  // Animate cards on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.how-card, .feature-card, .region-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+
+  // Simulate live updates — periodically pulse new card
+  let pulseTimer = setInterval(() => {
+    const cards = document.querySelectorAll('.region-cards.active .news-card');
+    if (cards.length > 0) {
+      const c = cards[0];
+      c.style.background = '#0D1A0A';
+      setTimeout(() => c.style.background = '', 800);
+    }
+  }, 7000);
+</script>
+</body>
+</html>
